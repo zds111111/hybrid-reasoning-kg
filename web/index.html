@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>混合推理路径搜索 · 知识图谱多跳推理与幻觉抑制</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>混合推理路径搜索 <span class="tag">Hybrid Reasoning KG</span></h1>
+      <p class="sub">A*/MCTS 启发式搜索 · 遗传算法优化 · 大模型语义引导 · 小样本特征校准 · 对比式检索增强</p>
+    </div>
+    <div class="top-right">
+      <a class="gh" href="https://github.com/zds111111/hybrid-reasoning-kg" target="_blank" rel="noopener">GitHub 仓库</a>
+      <span id="status" class="status">连接中…</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>① 选择查询</h2>
+      <label class="field-label">测试集查询</label>
+      <select id="qid"></select>
+      <div class="question" id="question">—</div>
+      <label class="field-label">语义引导解析出的逐步关系意图</label>
+      <div class="clues" id="clues"></div>
+      <div class="kv" id="qmeta"></div>
+
+      <h2>② 推理配置</h2>
+      <label class="field-label">系统预设（消融对照）</label>
+      <select id="preset">
+        <option value="full">完整系统（语义 + GA + 校准 + 对比检索）</option>
+        <option value="no_contrastive">去掉对比式检索增强</option>
+        <option value="semantic">仅语义引导</option>
+        <option value="baseline">A* 基线（无任何增强）</option>
+      </select>
+      <button id="run">开始推理</button>
+      <p class="hint">所有模块均在后台以 Python 标准库实时运行，无需外部 API 或密钥。</p>
+    </section>
+
+    <section class="panel result">
+      <h2>③ 推理结果</h2>
+      <div id="answerCard" class="answer-card idle">等待推理…</div>
+      <div class="stats" id="stats"></div>
+      <h3>推理路径与证据链</h3>
+      <div id="path" class="path">—</div>
+      <div id="evidence" class="evidence">—</div>
+      <h3>Top-3 候选答案</h3>
+      <div id="candidates" class="candidates">—</div>
+    </section>
+  </div>
+
+  <section class="panel metrics">
+    <h2>④ 测试集对比实验（results/results.json 实时读取）</h2>
+    <div class="table-wrap"><table id="metricsTable"><thead></thead><tbody></tbody></table></div>
+    <p class="hint">Hits@1＝答案正确率；幻觉率＝输出错误答案比例；弃答率＝证据不足时主动拒绝作答比例；回答精确率＝已作答中正确比例。</p>
+  </section>
+
+  <footer>2026 秋《人工智能》选修课期末课程论文 · 系统实现（前端 / 后台）· 全部代码与论文见 GitHub 仓库</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

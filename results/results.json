@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "seed": 20261223,
+    "python": "3.13.14",
+    "generated_at": "2026-12-23 18:08:55",
+    "quick": false,
+    "elapsed_seconds": 2.8,
+    "n_entities": 1219,
+    "n_edges": 1365,
+    "n_queries": 135,
+    "split": {
+      "train": 72,
+      "val": 18,
+      "test": 45
+    },
+    "ambiguous_gold_paths": 74,
+    "test_used": 45
+  },
+  "configs": {
+    "main": {
+      "S0_Baseline": {
+        "label": "S0 A* 基线（无语义/优化/校准/对比）"
+      },
+      "S1_Semantic": {
+        "label": "S1 + 语义引导",
+        "use_semantic": true
+      },
+      "S2_GA": {
+        "label": "S2 + 遗传算法优化",
+        "use_semantic": true,
+        "use_ga": true
+      },
+      "S3_Calibration": {
+        "label": "S3 + 小样本特征校准",
+        "use_semantic": true,
+        "use_ga": true,
+        "use_calibration": true
+      },
+      "S4_Full": {
+        "label": "S4 + 对比式检索增强（完整系统）",
+        "use_semantic": true,
+        "use_ga": true,
+        "use_calibration": true,
+        "use_contrastive": true
+      },
+      "S5_Full_MCTS": {
+        "label": "S5 完整系统（MCTS 搜索器）",
+        "use_semantic": true,
+        "use_ga": true,
+        "use_calibration": true,
+        "use_contrastive": true,
+        "searcher": "mcts"
+      }
+    },
+    "ablation": {
+      "Full": {
+        "label": "完整系统",
+        "use_semantic": true,
+        "use_ga": true,
+        "use_calibration": true,
+        "use_contrastive": true
+      },
+      "wo_contrastive": {
+        "label": "去掉对比式检索增强",
+        "use_semantic": true,
+        "use_ga": true,
+        "use_calibration": true,
+        "use_contrastive": false
+      },
+      "wo_calibration": {
+        "label": "去掉小样本特征校准",
+        "use_semantic": true,
+        "use_ga": true,
+        "use_calibration": false,
+        "use_contrastive": true
+      },
+      "wo_ga": {
+        "label": "去掉遗传算法优化",
+        "use_semantic": true,
+        "use_ga": false,
+        "use_calibration": true,
+        "use_contrastive": true
+      },
+      "wo_semantic": {
+        "label": "去掉语义引导",
+        "use_semantic": false,
+        "use_ga": true,
+        "use_calibration": true,
+        "use_contrastive": true
+      }
+    }
+  },
+  "main": {
+    "S0_Baseline": {
+      "label": "S0 A* 基线（无语义/优化/校准/对比）",
+      "metrics": {
+        "hits@1": 0.6444,
+        "mrr@3": 0.763,
+        "answer_precision": 0.6444,
+        "hallucination": 0.3556,
+        "abstention": 0.0,
+        "safe_utility": 0.1111,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.2085,
+        "n": 45
+      },
+      "weights": [
+        0.42,
+        0.08,
+        0.1,
+        0.12,
+        0.28
+      ],
+      "tau": 0.35,
+      "ga_history": []
+    },
+    "S1_Semantic": {
+      "label": "S1 + 语义引导",
+      "metrics": {
+        "hits@1": 0.8,
+        "mrr@3": 0.8815,
+        "answer_precision": 0.8,
+        "hallucination": 0.2,
+        "abstention": 0.0,
+        "safe_utility": 0.5,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.6592,
+        "n": 45
+      },
+      "weights": [
+        0.42,
+        0.08,
+        0.1,
+        0.12,
+        0.28
+      ],
+      "tau": 0.35,
+      "ga_history": []
+    },
+    "S2_GA": {
+      "label": "S2 + 遗传算法优化",
+      "metrics": {
+        "hits@1": 0.7778,
+        "mrr@3": 0.8704,
+        "answer_precision": 0.7778,
+        "hallucination": 0.2222,
+        "abstention": 0.0,
+        "safe_utility": 0.4444,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.6734,
+        "n": 45
+      },
+      "weights": [
+        0.3212154630603704,
+        0.24425897273877717,
+        0.032907483788221156,
+        0.3519416700650078,
+        0.04967641034762342
+      ],
+      "tau": 0.35,
+      "ga_history": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "S3_Calibration": {
+      "label": "S3 + 小样本特征校准",
+      "metrics": {
+        "hits@1": 0.6667,
+        "mrr@3": 0.8704,
+        "answer_precision": 0.7692,
+        "hallucination": 0.2,
+        "abstention": 0.1333,
+        "safe_utility": 0.3667,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.6325,
+        "n": 45
+      },
+      "weights": [
+        0.3212154630603704,
+        0.24425897273877717,
+        0.032907483788221156,
+        0.3519416700650078,
+        0.04967641034762342
+      ],
+      "tau": 0.5,
+      "ga_history": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "S4_Full": {
+      "label": "S4 + 对比式检索增强（完整系统）",
+      "metrics": {
+        "hits@1": 0.4222,
+        "mrr@3": 0.8704,
+        "answer_precision": 1.0,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "safe_utility": 0.4222,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.7755,
+        "n": 45
+      },
+      "weights": [
+        0.3212154630603704,
+        0.24425897273877717,
+        0.032907483788221156,
+        0.3519416700650078,
+        0.04967641034762342
+      ],
+      "tau": 0.5,
+      "ga_history": [
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666
+      ]
+    },
+    "S5_Full_MCTS": {
+      "label": "S5 完整系统（MCTS 搜索器）",
+      "metrics": {
+        "hits@1": 0.4222,
+        "mrr@3": 0.8481,
+        "answer_precision": 1.0,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "safe_utility": 0.4222,
+        "avg_nodes": 260.0,
+        "avg_ms": 1.3125,
+        "n": 45
+      },
+      "weights": [
+        0.3212154630603704,
+        0.24425897273877717,
+        0.032907483788221156,
+        0.3519416700650078,
+        0.04967641034762342
+      ],
+      "tau": 0.5,
+      "ga_history": [
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666,
+        0.26666666666666666
+      ]
+    }
+  },
+  "ablation": {
+    "Full": {
+      "label": "完整系统",
+      "metrics": {
+        "hits@1": 0.4222,
+        "mrr@3": 0.8704,
+        "answer_precision": 1.0,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "safe_utility": 0.4222,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.611,
+        "n": 45
+      }
+    },
+    "wo_contrastive": {
+      "label": "去掉对比式检索增强",
+      "metrics": {
+        "hits@1": 0.6667,
+        "mrr@3": 0.8704,
+        "answer_precision": 0.7692,
+        "hallucination": 0.2,
+        "abstention": 0.1333,
+        "safe_utility": 0.3667,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.6252,
+        "n": 45
+      }
+    },
+    "wo_calibration": {
+      "label": "去掉小样本特征校准",
+      "metrics": {
+        "hits@1": 0.4222,
+        "mrr@3": 0.8704,
+        "answer_precision": 1.0,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "safe_utility": 0.4222,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.6103,
+        "n": 45
+      }
+    },
+    "wo_ga": {
+      "label": "去掉遗传算法优化",
+      "metrics": {
+        "hits@1": 0.4222,
+        "mrr@3": 0.8815,
+        "answer_precision": 1.0,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "safe_utility": 0.4222,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.5858,
+        "n": 45
+      }
+    },
+    "wo_semantic": {
+      "label": "去掉语义引导",
+      "metrics": {
+        "hits@1": 0.0,
+        "mrr@3": 0.763,
+        "answer_precision": 0.0,
+        "hallucination": 0.0,
+        "abstention": 1.0,
+        "safe_utility": 0.0,
+        "avg_nodes": 9.8222,
+        "avg_ms": 0.2077,
+        "n": 45
+      }
+    }
+  },
+  "sensitivity": {
+    "hops": {
+      "2": {
+        "full": {
+          "hits@1": 0.8667,
+          "mrr@3": 0.9333,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.1333,
+          "safe_utility": 0.8667,
+          "avg_nodes": 3.7,
+          "n": 15
+        },
+        "baseline": {
+          "hits@1": 1.0,
+          "mrr@3": 1.0,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.0,
+          "safe_utility": 1.0,
+          "avg_nodes": 3.7,
+          "n": 15
+        }
+      },
+      "3": {
+        "full": {
+          "hits@1": 0.3333,
+          "mrr@3": 0.9667,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.6667,
+          "safe_utility": 0.3333,
+          "avg_nodes": 8.0,
+          "n": 15
+        },
+        "baseline": {
+          "hits@1": 0.8,
+          "mrr@3": 0.8889,
+          "answer_precision": 0.8,
+          "hallucination": 0.2,
+          "abstention": 0.0,
+          "safe_utility": 0.5,
+          "avg_nodes": 8.0,
+          "n": 15
+        }
+      },
+      "4": {
+        "full": {
+          "hits@1": 0.0667,
+          "mrr@3": 0.7111,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.9333,
+          "safe_utility": 0.0667,
+          "avg_nodes": 17.8,
+          "n": 15
+        },
+        "baseline": {
+          "hits@1": 0.1333,
+          "mrr@3": 0.4,
+          "answer_precision": 0.1333,
+          "hallucination": 0.8667,
+          "abstention": 0.0,
+          "safe_utility": -1.1667,
+          "avg_nodes": 17.8,
+          "n": 15
+        }
+      }
+    },
+    "noise": {
+      "0": {
+        "full": {
+          "hits@1": 0.8667,
+          "mrr@3": 0.9333,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.1333,
+          "safe_utility": 0.8667,
+          "avg_nodes": 3.7,
+          "n": 15
+        },
+        "baseline": {
+          "hits@1": 1.0,
+          "mrr@3": 1.0,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.0,
+          "safe_utility": 1.0,
+          "avg_nodes": 3.7,
+          "n": 15
+        }
+      },
+      "2": {
+        "full": {
+          "hits@1": 0.3333,
+          "mrr@3": 0.9667,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.6667,
+          "safe_utility": 0.3333,
+          "avg_nodes": 8.0,
+          "n": 15
+        },
+        "baseline": {
+          "hits@1": 0.8,
+          "mrr@3": 0.8889,
+          "answer_precision": 0.8,
+          "hallucination": 0.2,
+          "abstention": 0.0,
+          "safe_utility": 0.5,
+          "avg_nodes": 8.0,
+          "n": 15
+        }
+      },
+      "5": {
+        "full": {
+          "hits@1": 0.0667,
+          "mrr@3": 0.7111,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.9333,
+          "safe_utility": 0.0667,
+          "avg_nodes": 17.8,
+          "n": 15
+        },
+        "baseline": {
+          "hits@1": 0.1333,
+          "mrr@3": 0.4,
+          "answer_precision": 0.1333,
+          "hallucination": 0.8667,
+          "abstention": 0.0,
+          "safe_utility": -1.1667,
+          "avg_nodes": 17.8,
+          "n": 15
+        }
+      }
+    },
+    "kshot": {
+      "4": {
+        "full": {
+          "hits@1": 0.4222,
+          "mrr@3": 0.8704,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.5778,
+          "safe_utility": 0.4222,
+          "avg_nodes": 9.8222,
+          "avg_ms": 0.5962,
+          "n": 45
+        }
+      },
+      "8": {
+        "full": {
+          "hits@1": 0.4222,
+          "mrr@3": 0.8704,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.5778,
+          "safe_utility": 0.4222,
+          "avg_nodes": 9.8222,
+          "avg_ms": 0.5969,
+          "n": 45
+        }
+      },
+      "16": {
+        "full": {
+          "hits@1": 0.4222,
+          "mrr@3": 0.8704,
+          "answer_precision": 1.0,
+          "hallucination": 0.0,
+          "abstention": 0.5778,
+          "safe_utility": 0.4222,
+          "avg_nodes": 9.8222,
+          "avg_ms": 0.6188,
+          "n": 45
+        }
+      }
+    }
+  },
+  "risk_tradeoff": {
+    "lambda": [
+      {
+        "lambda": 0.5,
+        "S0_Baseline": 0.4666,
+        "S1_Semantic": 0.7,
+        "S4_Full": 0.3644
+      },
+      {
+        "lambda": 1.0,
+        "S0_Baseline": 0.2888,
+        "S1_Semantic": 0.6,
+        "S4_Full": 0.3644
+      },
+      {
+        "lambda": 1.5,
+        "S0_Baseline": 0.111,
+        "S1_Semantic": 0.5,
+        "S4_Full": 0.3644
+      },
+      {
+        "lambda": 2.0,
+        "S0_Baseline": -0.0668,
+        "S1_Semantic": 0.4,
+        "S4_Full": 0.3644
+      },
+      {
+        "lambda": 3.0,
+        "S0_Baseline": -0.4224,
+        "S1_Semantic": 0.2,
+        "S4_Full": 0.3644
+      },
+      {
+        "lambda": 5.0,
+        "S0_Baseline": -1.1336,
+        "S1_Semantic": -0.2,
+        "S4_Full": 0.3644
+      }
+    ],
+    "tau": [
+      {
+        "tau": 0.4,
+        "hits@1": 0.4222,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "answer_precision": 1.0
+      },
+      {
+        "tau": 0.45,
+        "hits@1": 0.4222,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "answer_precision": 1.0
+      },
+      {
+        "tau": 0.5,
+        "hits@1": 0.4222,
+        "hallucination": 0.0,
+        "abstention": 0.5778,
+        "answer_precision": 1.0
+      },
+      {
+        "tau": 0.55,
+        "hits@1": 0.0,
+        "hallucination": 0.0,
+        "abstention": 1.0,
+        "answer_precision": 0.0
+      },
+      {
+        "tau": 0.6,
+        "hits@1": 0.0,
+        "hallucination": 0.0,
+        "abstention": 1.0,
+        "answer_precision": 0.0
+      }
+    ]
+  }
+}

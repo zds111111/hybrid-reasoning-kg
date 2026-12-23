@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+*.log
+tools/_probe.docx
